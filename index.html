@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureAI Consultancy - AI, Data, Cloud, DevOps</title>
+    
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load EmailJS SDK for secure, production-ready email sending -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- 2. Load Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 3. Custom Tailwind Configuration & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0.5' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 4. Custom CSS for Slider and other elements -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for the hero slider images */
+        .slider-image {
+            transition: opacity 1.5s ease-in-out;
+        }
+        /* Style for the "search-highlight" (optional, if we implemented text highlighting) */
+        .search-highlight {
+            background-color: yellow;
+            color: black;
+        }
+        /* Custom scrollbar for a more modern feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d3748; /* gray-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gray-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* gray-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <!-- =========== HEADER & NAVIGATION =========== -->
+    <header class="bg-gray-900/80 backdrop-blur-md sticky top-0 z-50 shadow-lg">
+        <!-- Top Bar: Clock and Search -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-2 border-b border-gray-700">
+                <!-- Live Clock -->
+                <div>
+                    <span id="live-clock" class="text-sm font-medium text-cyan-400 animate-pulse">Loading clock...</span>
+                </div>
+                <!-- Search Bar -->
+                <div class="relative">
+                    <input type="search" id="website-search" placeholder="Search site..." class="bg-gray-800 border border-gray-700 text-white text-sm rounded-full py-1.5 pl-4 pr-10 focus:outline-none focus:bg-gray-700 focus:ring-2 focus:ring-cyan-500 transition-all duration-300">
+                    <span class="absolute top-1/2 -translate-y-1/2 right-3 text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Navigation -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Brand Name -->
+                <a href="#home" class="text-2xl font-extrabold text-white">
+                    FutureAI<span class="text-cyan-400">Consultancy</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Desktop Menu Links -->
+                <div id="menu-links" class="hidden md:flex md:items-center md:space-x-4 lg:space-x-6">
+                    <a href="#home" class="text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                    <a href="#solutions" class="text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Solutions</a>
+                    
+                    <!-- Services Dropdown -->
+                    <div class="relative group">
+                        <button class="text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 flex items-center">
+                            <span>Services</span>
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute top-full left-0 mt-1 w-48 bg-gray-800 shadow-lg rounded-md py-2 opacity-0 group-hover:opacity-100 transform -translate-y-2 group-hover:translate-y-0 transition-all duration-300 invisible group-hover:visible z-10">
+                            <a href="#services-ai" class="block px-4 py-2 text-sm text-gray-300 hover:bg-cyan-600 hover:text-white transition-colors duration-200">AI</a>
+                            <a href="#services-data" class="block px-4 py-2 text-sm text-gray-300 hover:bg-cyan-600 hover:text-white transition-colors duration-200">Data</a>
+                            <a href="#services-cloud" class="block px-4 py-2 text-sm text-gray-300 hover:bg-cyan-600 hover:text-white transition-colors duration-200">Cloud</a>
+                            <a href="#services-devops" class="block px-4 py-2 text-sm text-gray-300 hover:bg-cyan-600 hover:text-white transition-colors duration-200">DevOps</a>
+                            <a href="#services-automation" class="block px-4 py-2 text-sm text-gray-300 hover:bg-cyan-600 hover:text-white transition-colors duration-200">Automation</a>
+                        </div>
+                    </div>
+                    
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About Us</a>
+                    <a href="#contact" class="text-white bg-cyan-600 hover:bg-cyan-700 ml-4 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300">Contact</a>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown (hidden by default) -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md font-medium transition-colors duration-300">Home</a>
+                <a href="#solutions" class="block text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md font-medium transition-colors duration-300">Solutions</a>
+                <a href="#services" class="block text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md font-medium transition-colors duration-300">Services</a>
+                <a href="#about" class="block text-gray-300 hover:text-cyan-400 px-3 py-2 rounded-md font-medium transition-colors duration-300">About Us</a>
+                <a href="#contact" class="block text-white bg-cyan-600 hover:bg-cyan-700 mt-2 px-4 py-2 rounded-full font-medium transition-colors duration-300 text-center">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========== MAIN CONTENT =========== -->
+    <main>
+        
+        <!-- =========== HOME (HERO SLIDER) =========== -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+            <!-- Background Image Slider Container -->
+            <div id="slider-container" class="absolute inset-0 w-full h-full">
+                <!-- 
+                    Using placeholder images. 
+                    Replace these URLs with your own free image URLs.
+                    Images from sites like Unsplash, Pexels, or Pixabay are great.
+                -->
+                <!-- UPDATED: Pointing to local 'images' folder -->
+                <div class="slider-image absolute inset-0 w-full h-full bg-cover bg-center opacity-100" style="background-image: url('/itconsult-website/images/slider1.jpg');"></div>
+                <div class="slider-image absolute inset-0 w-full h-full bg-cover bg-center opacity-0" style="background-image: url('/itconsult-website/images/slider2.jpg');"></div>
+                <div class="slider-image absolute inset-0 w-full h-full bg-cover bg-center opacity-0" style="background-image: url('/itconsult-website/images/slider3.jpg');"></div>
+                <div class="slider-image absolute inset-0 w-full h-full bg-cover bg-center opacity-0" style="background-image: url('/itconsult-website/images/slider4.jpg');"></div>
+            </div>
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 w-full h-full bg-black/60"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 p-8 max-w-3xl mx-auto animate-fade-in">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                    Welcome to <span class="text-cyan-400">FutureAI Consultancy</span>
+                </h1>
+                <p class="text-lg sm:text-xl md:text-2xl text-gray-200 mb-10">
+                    Driving Your Business Forward with Intelligent Solutions in AI, Data, Cloud, and DevOps.
+                </p>
+                <a href="#solutions" class="bg-cyan-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Explore Our Solutions
+                </a>
+            </div>
+        </section>
+
+        <!-- =========== SOLUTIONS =========== -->
+        <section id="solutions" class="py-24 bg-gray-800 searchable-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-cyan-400 font-semibold tracking-wide uppercase">Solutions</h2>
+                    <p class="mt-2 text-3xl lg:text-4xl font-extrabold text-white">We Solve Complex Challenges</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Solution Card 1 -->
+                    <div class="bg-gray-900 rounded-xl shadow-2xl p-8 transform transition-all duration-500 hover:scale-105 hover:bg-gray-700">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-cyan-500 text-white mb-6 shadow-lg">
+                            <!-- Inline SVG Icon -->
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">AI-Powered Analytics</h3>
+                        <p class="text-gray-300">Unlock hidden insights from your data. We build custom machine learning models to predict trends, automate decisions, and optimize performance.</p>
+                    </div>
+                    <!-- Solution Card 2 -->
+                    <div class="bg-gray-900 rounded-xl shadow-2xl p-8 transform transition-all duration-500 hover:scale-105 hover:bg-gray-700">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-cyan-500 text-white mb-6 shadow-lg">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 14.15-5.969-5.969a2.25 2.25 0 0 0-3.182 0l-5.969 5.969A2.25 2.25 0 0 0 6.75 15.75h10.5a2.25 2.25 0 0 0 1.591-1.6Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.75a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v.006c0 .917.34 1.79.94 2.454a3 3 0 0 0 2.06 1.043h3.8a3 3 0 0 0 2.06-1.043.94 2.454 3 3 0 0 0 3-3v-.006Z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Modern Cloud Infrastructure</h3>
+                        <p class="text-gray-300">Migrate, manage, and optimize your applications on the cloud. We specialize in secure, scalable, and cost-efficient cloud-native architectures.</p>
+                    </div>
+                    <!-- Solution Card 3 -->
+                    <div class="bg-gray-900 rounded-xl shadow-2xl p-8 transform transition-all duration-500 hover:scale-105 hover:bg-gray-700">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-cyan-500 text-white mb-6 shadow-lg">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Intelligent Automation</h3>
+                        <p class="text-gray-300">Streamline your business processes. From RPA to intelligent workflows, we automate repetitive tasks, freeing your team to focus on high-value work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== SERVICES(Zigzag Layout) =========== -->
+        <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-16">
+                 <h2 class="text-base text-cyan-400 font-semibold tracking-wide uppercase">Solutions</h2>
+                <h2 class="text-4xl font-bold text-gray-100 mb-4">Our Core Expertise</h2>
+                <p class="text-lg text-gray-400">Tap into our deep technical knowledge across the modern technology stack.</p>
+            </div>
+
+            <div class="space-y-24">
+                
+                <!-- Service: AI (Image Left / Content Right) -->
+                <div id="services-ai" class="pt-16 -mt-16 mb-16 flex flex-col md:flex-row items-center gap-8 searchable-section">
+                    <!-- Left Column: Image (w-5/12 is less than half) -->
+                    <div class="md:w-5/12 w-full">
+                        <img src="Icon/ai.png" alt="AI Icon" class="rounded-xl shadow-2xl shadow-cyan-700/30 w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/1F2937/06B6D4?text=Artificial+Intelligence'; this.onerror=null;">
+                    </div>
+                    <!-- Right Column: Content (w-7/12 is more than half) -->
+                    <div class="md:w-7/12 w-full group py-4">
+                        <!-- Visible Title with Glow Effect on Hover -->
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-4 transition-all duration-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.7)] group-hover:drop-shadow-[0_0_15px_rgba(6,182,212,1)] cursor-pointer">
+                            Artificial Intelligence
+                        </h3>
+                        <!-- Hidden Content: Appears on hover using Tailwind 'group-hover' for smooth transition -->
+                        <div class="transition-all duration-500 ease-in-out overflow-hidden max-h-0 group-hover:max-h-[1000px]">
+                            <p class="text-lg text-gray-300 mb-6">Harness the power of AI to create smarter products and services. We integrate cutting-edge AI technologies to deliver real-world business value.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Machine Learning & MLOps</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Natural Language Processing (NLP)</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Computer Vision</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Generative AI & LLMs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service: Data (Content Left / Image Right - Reversed) -->
+                <div id="services-data" class="pt-16 -mt-16 mb-16 flex flex-col md:flex-row-reverse items-center gap-8 searchable-section">
+                    <!-- Left Column: Image (Now visually on the right on desktop) -->
+                    <div class="md:w-5/12 w-full">
+                        <img src="Icon/data.png" alt="Data Icon" class="rounded-xl shadow-2xl shadow-cyan-700/30 w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/1F2937/06B6D4?text=Data+Analytics'; this.onerror=null;">
+                    </div>
+                    <!-- Right Column: Content (Now visually on the left on desktop) -->
+                    <div class="md:w-7/12 w-full group py-4">
+                        <!-- Visible Title with Glow Effect on Hover -->
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-4 transition-all duration-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.7)] group-hover:drop-shadow-[0_0_15px_rgba(6,182,212,1)] cursor-pointer">
+                            Data & Analytics
+                        </h3>
+                        <!-- Hidden Content: Appears on hover -->
+                        <div class="transition-all duration-500 ease-in-out overflow-hidden max-h-0 group-hover:max-h-[1000px]">
+                            <p class="text-lg text-gray-300 mb-6">Turn your data into your most valuable asset. We design and build modern data platforms that provide a single source of truth for your entire organization.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Data Engineering & Warehousing</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Business Intelligence (BI)</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Data Governance & Quality</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Real-time Data Streaming</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service: Cloud (Image Left / Content Right) -->
+                <div id="services-cloud" class="pt-16 -mt-16 mb-16 flex flex-col md:flex-row items-center gap-8 searchable-section">
+                    <!-- Left Column: Image -->
+                    <div class="md:w-5/12 w-full">
+                        <img src="Icon/cloud.png" alt="Cloud Icon" class="rounded-xl shadow-2xl shadow-cyan-700/30 w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/1F2937/06B6D4?text=Cloud+Solutions'; this.onerror=null;">
+                    </div>
+                    <!-- Right Column: Content -->
+                    <div class="md:w-7/12 w-full group py-4">
+                        <!-- Visible Title with Glow Effect on Hover -->
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-4 transition-all duration-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.7)] group-hover:drop-shadow-[0_0_15px_rgba(6,182,212,1)] cursor-pointer">
+                            Cloud Solutions
+                        </h3>
+                        <!-- Hidden Content: Appears on hover -->
+                        <div class="transition-all duration-500 ease-in-out overflow-hidden max-h-0 group-hover:max-h-[1000px]">
+                            <p class="text-lg text-gray-300 mb-6">Build, deploy, and manage applications with agility. We are experts in major cloud platforms (AWS, Azure, GCP) and help you leverage the full potential of the cloud.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Cloud Migration & Strategy</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Cloud-Native Development</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Kubernetes & Containers</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>FinOps & Cost Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service: DevOps (Content Left / Image Right - Reversed) -->
+                <div id="services-devops" class="pt-16 -mt-16 mb-16 flex flex-col md:flex-row-reverse items-center gap-8 searchable-section">
+                    <!-- Left Column: Image (Now visually on the right on desktop) -->
+                    <div class="md:w-5/12 w-full">
+                        <img src="Icon/devops.png" alt="DevOps Icon" class="rounded-xl shadow-2xl shadow-cyan-700/30 w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/1F2937/06B6D4?text=DevOps'; this.onerror=null;">
+                    </div>
+                    <!-- Right Column: Content (Now visually on the left on desktop) -->
+                    <div class="md:w-7/12 w-full group py-4">
+                        <!-- Visible Title with Glow Effect on Hover -->
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-4 transition-all duration-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.7)] group-hover:drop-shadow-[0_0_15px_rgba(6,182,212,1)] cursor-pointer">
+                            DevOps
+                        </h3>
+                        <!-- Hidden Content: Appears on hover -->
+                        <div class="transition-all duration-500 ease-in-out overflow-hidden max-h-0 group-hover:max-h-[1000px]">
+                            <p class="text-lg text-gray-300 mb-6">Accelerate your software delivery lifecycle. We implement DevOps practices and tools to foster collaboration, improve reliability, and increase release velocity.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>CI/CD Pipelines</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Infrastructure as Code (IaC)</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Monitoring & Observability</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Site Reliability Engineering (SRE)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service: Automation (Image Left / Content Right) -->
+                <div id="services-automation" class="pt-16 -mt-16 mb-16 flex flex-col md:flex-row items-center gap-8 searchable-section">
+                    <!-- Left Column: Image -->
+                    <div class="md:w-5/12 w-full">
+                        <img src="Icon/automation.png" alt="Automation Icon" class="rounded-xl shadow-2xl shadow-cyan-700/30 w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/1F2937/06B6D4?text=Automation'; this.onerror=null;">
+                    </div>
+                    <!-- Right Column: Content -->
+                    <div class="md:w-7/12 w-full group py-4">
+                        <!-- Visible Title with Glow Effect on Hover -->
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-4 transition-all duration-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.7)] group-hover:drop-shadow-[0_0_15px_rgba(6,182,212,1)] cursor-pointer">
+                            Automation
+                        </h3>
+                        <!-- Hidden Content: Appears on hover -->
+                        <div class="transition-all duration-500 ease-in-out overflow-hidden max-h-0 group-hover:max-h-[1000px]">
+                            <p class="text-lg text-gray-300 mb-6">Eliminate manual effort and reduce errors. We identify and automate key business and IT processes, from simple scripts to complex, AI-driven workflows.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Robotic Process Automation (RPA)</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Business Process Automation (BPA)</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>IT Process Automation (ITPA)</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Test Automation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========== ABOUT US =========== -->
+        <section id="about" class="py-24 bg-gray-800 searchable-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-cyan-400 font-semibold tracking-wide uppercase">About Us</h2>
+                    <p class="mt-2 text-3xl lg:text-4xl font-extrabold text-white">We are your partners in innovation.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+                    <div class="md:w-1/2">
+                        <img src="/itconsult-website/images/ourteam.jpg" alt="FutureAI Team" class="rounded-xl shadow-2xl w-full">
+                    </div>
+                    <div class="md:w-1/2">
+                        <!-- <h2 class="text-base text-cyan-400 font-semibold tracking-wide uppercase">About Us</h2> -->
+                        <!-- <p class="mt-2 text-3xl lg:text-4xl font-extrabold text-white mb-6">We are your partners in innovation.</p> -->
+                        <p class="text-lg text-gray-300 mb-6">
+                            FutureAI Consultancy was founded with a single mission: to help businesses of all sizes leverage the transformative power of technology. We are a team of passionate engineers, data scientists, and cloud architects dedicated to solving your most challenging problems.
+                        </p>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Our Mission</h4>
+                                <p class="text-gray-300">To deliver intelligent, scalable, and reliable technology solutions that drive measurable business outcomes and create lasting value for our clients.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Our Vision</h4>
+                                <p class="text-gray-300">To be a leading force in the adoption of AI and automation, creating a future where technology and human ingenuity work in perfect harmony.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== CONTACT =========== -->
+        <section id="contact" class="py-24 bg-gray-900 searchable-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-cyan-400 font-semibold tracking-wide uppercase">Contact</h2>
+                    <p class="mt-2 text-3xl lg:text-4xl font-extrabold text-white">Get in Touch</p>
+                    <p class="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">Have a project in mind or just want to learn more? We'd love to hear from you. Fill out the form below, and we'll get back to you shortly.</p>
+                </div>
+
+                <div class="max-w-xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl">
+                    <!-- UPDATED: Form now points to formsubmit.co to send an email -->
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-200 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-200 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300">
+                        </div>
+                        <div>
+                            <label for="query" class="block text-sm font-medium text-gray-200 mb-2">Query</label>
+                            <textarea id="query" name="query" rows="5" required
+                                class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300"></textarea>
+                        </div>
+                        <!-- Hidden field for the generated Request ID -->
+                        <input type="hidden" id="request-id-field" name="request_id" value="">
+                        
+                        <!-- Hidden field for the static recipient email (used in EmailJS template) -->
+                        <input type="hidden" name="to_email" value="R.K@gmail.com">
+
+                        <div>
+                            <button type="submit" id="submit-button"
+                                class="w-full bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-gray-800">
+                                Submit Query
+                            </button>
+                        </div>
+                    </form>
+                    <!-- Message area for confirmation and unique ID -->
+                    <div id="form-message" class="mt-8 p-4 text-center rounded-lg hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========== FOOTER =========== -->
+    <footer class="bg-gray-950 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">&copy; <span id="footer-year">2025</span> FutureAI Consultancy. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- =========== JAVASCRIPT =========== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Live Clock ---
+            const clockElement = document.getElementById('live-clock');
+            function updateClock() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+                const dateString = now.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                if (clockElement) {
+                    clockElement.textContent = `${timeString} - ${dateString}`;
+                }
+            }
+            setInterval(updateClock, 1000);
+            updateClock(); // Initial call
+
+            // --- Footer Year ---
+            const yearElement = document.getElementById('footer-year');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+
+            // --- Hero Image Slider ---
+            const sliderImages = document.querySelectorAll('.slider-image');
+            let currentImageIndex = 0;
+            if (sliderImages.length > 0) {
+                setInterval(() => {
+                    // Fade out a-current image
+                    sliderImages[currentImageIndex].classList.add('opacity-0');
+                    
+                    // Update index
+                    currentImageIndex = (currentImageIndex + 1) % sliderImages.length;
+                    
+                    // Fade in new image
+                    sliderImages[currentImageIndex].classList.remove('opacity-0');
+                }, 5000); // 5-second swap
+            }
+
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuLinks = document.querySelectorAll('#mobile-menu a, #menu-links a');
+            
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // --- Close mobile menu on link click ---
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // --- Contact Form Submission ---
+            // --- IMPORTANT: REPLACE THESE PLACEHOLDERS WITH YOUR ACTUAL EMAILJS CREDENTIALS ---
+            const EMAILJS_SERVICE_ID = 'service_ddtw8rp'; // e.g., 'gmail_service'
+            const EMAILJS_TEMPLATE_ID = 'template_pbv3h92'; // e.g., 'contact_form_template'
+            const EMAILJS_PUBLIC_KEY = 'w6bf40q1F2Vj5y8oY'; // e.g., 'user_xxxxxxxxxxxxxxxxxxx'
+            // ----------------------------------------------------------------------------------
+
+            // Initialize EmailJS with your public key
+            if (typeof emailjs !== 'undefined') {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+            } else {
+                console.error('EmailJS SDK not loaded. Check the script tag.');
+            }
+
+            document.getElementById('contact-form').addEventListener('submit', async function (e) {
+                e.preventDefault(); // Stop the default form submission
+
+                const form = e.target;
+                const messageDiv = document.getElementById('form-message');
+                const submitButton = document.getElementById('submit-button');
+                
+                // 1. Generate Unique Request ID
+                const COUNTER_KEY = 'requestCounter';
+                let currentCount = parseInt(localStorage.getItem(COUNTER_KEY) || '0', 10);
+                
+                currentCount++;
+                
+                // Format the ID: REQ + padded number
+                const requestId = `REQ${String(currentCount).padStart(3, '0')}`;
+                
+                // Set the generated ID in the hidden form field
+                document.getElementById('request-id-field').value = requestId;
+                
+                // Collect form data into an object for EmailJS
+                const formData = new FormData(form);
+                const templateParams = {};
+                for (let [key, value] of formData.entries()) {
+                    templateParams[key] = value;
+                }
+
+                // Add the generated ID to the parameters
+                templateParams.request_id = requestId;
+                
+                // Prepare UI feedback (loading state)
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Sending...';
+                submitButton.classList.add('opacity-75');
+
+                messageDiv.classList.add('hidden'); // Hide previous messages
+
+                // 2. Submit data using EmailJS API
+                try {
+                    if (!EMAILJS_PUBLIC_KEY.startsWith('YOUR_')) {
+                        // Only attempt to send if credentials are set up (not placeholders)
+                        const response = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
+
+                        if (response.status === 200) {
+                            // Success response
+                            localStorage.setItem(COUNTER_KEY, currentCount.toString()); // Save counter only on success
+                            form.reset(); // Clear the form fields
+                            
+                            messageDiv.classList.remove('hidden');
+                            messageDiv.classList.remove('bg-red-700/50', 'text-red-300');
+                            messageDiv.classList.add('bg-green-700/50', 'text-green-300');
+                            messageDiv.innerHTML = `
+                                <p class="font-bold mb-2">✅ Query Submitted Successfully!</p>
+                                <p>Your unique reference ID is: <span class="text-lg text-white font-mono">${requestId}</span>.</p>
+                                <p class="text-sm mt-1">We've received your message and will respond shortly.</p>
+                            `;
+                        } else {
+                            // Handle service-specific errors
+                            throw new Error(`EmailJS Error: Status ${response.status}`);
+                        }
+                    } else {
+                        // Simulated success if using placeholders, but warn in console
+                        console.warn("Using placeholder EmailJS keys. Simulated success for UI purposes. Replace keys for production use.");
+                        localStorage.setItem(COUNTER_KEY, currentCount.toString());
+                        form.reset(); 
+                        messageDiv.classList.remove('hidden');
+                        messageDiv.classList.remove('bg-red-700/50', 'text-red-300');
+                        messageDiv.classList.add('bg-green-700/50', 'text-green-300');
+                        messageDiv.innerHTML = `
+                            <p class="font-bold mb-2">⚠️ Simulated Success (Update API Keys)!</p>
+                            <p>Your unique reference ID is: <span class="text-lg text-white font-mono">${requestId}</span>.</p>
+                            <p class="text-sm mt-1">Please replace YOUR_... placeholders with real EmailJS credentials.</p>
+                        `;
+                    }
+
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    
+                    // Handle any error (network, EmailJS API failure)
+                    messageDiv.classList.remove('hidden');
+                    messageDiv.classList.remove('bg-green-700/50', 'text-green-300');
+                    messageDiv.classList.add('bg-red-700/50', 'text-red-300');
+                    messageDiv.innerHTML = `<p class="font-bold">❌ Submission Failed.</p><p>Error: ${error.message || 'Check console for details.'}</p>`;
+
+                    // IMPORTANT: Rollback the counter if submission failed
+                    localStorage.setItem(COUNTER_KEY, (currentCount - 1).toString());
+
+                } finally {
+                    // Reset button state
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = 'Submit Query';
+                    submitButton.classList.remove('opacity-75');
+                }
+            });
+            // --- Website Search (Section Filter) ---
+            const searchInput = document.getElementById('website-search');
+            const searchableSections = document.querySelectorAll('.searchable-section');
+            const homeSection = document.getElementById('home');
+
+            if (searchInput && searchableSections.length > 0) {
+                searchInput.addEventListener('keyup', function(e) {
+                    const query = e.target.value.toLowerCase().trim();
+
+                    // If query is empty, show all sections
+                    if (query === '') {
+                        searchableSections.forEach(section => {
+                            section.style.display = 'block';
+                        });
+                        if (homeSection) homeSection.style.display = 'flex'; // home is flex
+                        return;
+                    }
+
+                    // Otherwise, filter sections
+                    searchableSections.forEach(section => {
+                        const content = section.textContent.toLowerCase();
+                        if (content.includes(query)) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+
+                    // Special case for home section (which has no text)
+                    if (homeSection && 'home'.includes(query)) {
+                        homeSection.style.display = 'flex';
+                    } else if (homeSection) {
+                        homeSection.style.display = 'none';
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
